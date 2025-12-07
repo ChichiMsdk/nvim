@@ -1,10 +1,41 @@
 let mapleader = " "
 
+nnoremap <silent><C-s> :Telescope grep_string<CR>
+nnoremap <silent><C-2> :echo "Pressed Ctrl-2"<CR>
+
+function! Command_Line_Cd(cwd = getcwd())
+  let result = input("Go to directory: ", a:cwd . "\\", "dir")
+  if result != ""
+    silent execute ':lcd ' .result
+  endif
+endfunction
+
+function! Command_Line_Edit(cwd = getcwd())
+  let result = input("Find file: ", a:cwd . "\\", "file")
+  if result == ""
+    return
+  endif
+  if isdirectory(result)
+    silent execute ':Telescope find_files cwd=' .result 
+  else 
+    silent execute ':edit ' .result
+  endif
+endfunction
+
+noremap <silent><C-[> :call Command_Line_Edit()<CR>
+nnoremap <silent><C-m> :call Command_Line_Cd()<CR>
+
+noremap <silent><ENTER> <ENTER>
+noremap <silent><ESC> <ESC>
+
 " Terminal
-nnoremap <silent><leader>t <cmd>lua _Wincmd1x_toggle()<CR>
+" nnoremap <silent><leader>t <cmd>lua _Wincmd1x_toggle()<CR>
+nnoremap <silent><leader>t <cmd>ToggleTerm size=120 direction=vertical<CR>
 " nnoremap <silent><leader>ti <cmd>lua _Wincmd2x_toggle()<CR>
 tnoremap <Esc> <C-\><C-n>
 nnoremap <silent><ESC> :noh<CR>
+
+nnoremap <silent>gf gF
 
 " Firefox open msdn
 nmap <F1> :silent !firefox.exe "https://www.google.com/search?q=<cword>&btnI"<CR>
@@ -23,9 +54,15 @@ nnoremap <silent><leader>0 :UndotreeToggle<CR>:UndotreeFocus<CR>
 nnoremap <silent><C-f> :Telescope find_files<CR>
 nnoremap <silent><C-b> :Telescope buffers<CR>
 nnoremap <silent><leader>l :lua require("telescope").extensions.live_grep_args.live_grep_args()<CR>
-command! -nargs=0 TS silent :Telescope grep_string
-command! -nargs=0 TT silent :Telescope tags
-command! -nargs=0 TJ silent :Telescope jumplist
+
+function! My_Telescope(picker = "find_files", cwd = getcwd())
+  silent execute ':Telescope ' .a:picker .' cwd=' .a:cwd
+endfunction
+
+command! -nargs=? -complete=environment -complete=dir TF silent :call My_Telescope("find_files", <q-args>)
+command! -nargs=? -complete=environment -complete=dir TS silent :call My_Telescope("grep_string", <q-args>)
+command! -nargs=? -complete=environment -complete=dir TT silent :call My_Telescope("tags", <q-args>)
+command! -nargs=? -complete=environment -complete=dir TJ silent :call My_Telescope("jumplist", <q-args>)
 
 " Oil / FileExplorer
 nnoremap <silent><leader>vo :Oil<CR>
@@ -54,8 +91,8 @@ vnoremap <silent><C-c> "+y
 " vnoremap <silent>y "+y
 
 " Delete to blackhole buffer
-nnoremap <S-del> "_dd
-vnoremap <S-del> "_d
+" nnoremap <S-del> "_dd
+" vnoremap <S-del> "_d
 
 " Move between windows
 nnoremap <silent><C-k> :wincmd k<CR>
@@ -79,15 +116,12 @@ nnoremap <C-u> <C-u>zz
 vnoremap <C-d> <C-d>zz
 vnoremap <C-u> <C-u>zz
 
-" Navigate / Delete buffer
-nnoremap <silent>]b :bn<CR>
-nnoremap <silent>[b :bp<CR>
-
 " Next/Previous qflist
-nnoremap <silent>]f :cnext<CR>
-nnoremap <silent>[f :cprevious<CR>
 nnoremap <silent>]c :Copen<CR>
 nnoremap <silent>[c :cw<CR>
+
+nnoremap <silent>]a :cnext<CR>
+nnoremap <silent>[a :cprevious<CR>
 
 " Navigate tab
 nnoremap gy gt
@@ -95,7 +129,6 @@ nnoremap gY gT
 
 " Save / Quit
 nnoremap <silent><leader>w :w<CR>
-nnoremap <silent><leader>a :q<CR>
 
 " Completion convenience
 inoremap <C-]> <C-X><C-]>

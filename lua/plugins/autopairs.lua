@@ -10,6 +10,7 @@ return {
 
       npairs.setup({
         fast_wrap = {},
+        ignored_next_char = [=[[%w%%%'%{%[%*%(%"%.%`%$]]=],
       })
     end, 
   },

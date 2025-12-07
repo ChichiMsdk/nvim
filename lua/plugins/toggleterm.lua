@@ -6,14 +6,12 @@ return {
   config = function()
     require("toggleterm").setup{
       shell = vim.o.shell,
+      autocdhir = true,
     }
     local Terminal = require('toggleterm.terminal').Terminal
 
     Wincmd1x = Terminal:new({
-      on_open = function()
-        -- vim.cmd("stopinsert")
-        vim.cmd("startinsert")
-      end,
+      autochdir = true,
       shell = vim.o.shell,
       count = 1,
       start_in_insert = true,

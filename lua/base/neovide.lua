@@ -6,7 +6,7 @@ if vim.g.neovide then
   function change_scale_factor(delta)
     vim.g.neovide_scale_factor = vim.g.neovide_scale_factor * delta
   end
-  vim.g.neovide_scroll_animation_length = 0.05
+  vim.g.neovide_scroll_animation_length = 0.00
   vim.g.neovide_scroll_animation_far_lines = 0
   vim.g.neovide_cursor_animation_length = 0.03
   vim.g.neovide_position_animation_length = 0.0
@@ -42,4 +42,11 @@ if vim.g.neovide then
 
   -- vim.api.nvim_set_keymap('n', '<C-F5>', ':!.\\build-all.bat<CR>', { noremap = true, silent = true })
   -- vim.keymap.set("n", "<C-F6>", "<cmd>lua vim.lsp.buf.code_action()<CR>", opts)
+end
+
+if vim.g.nvy then
+  vim.o.guifont = "JetBrainsMonoNL Nerd Font Mono:h13.0"
+  vim.o.termguicolors = false
+  vim.opt.linespace = 4
+  vim.o.termpastefilter = "BS,HT,ESC,DEL,C0,C1"
 end

@@ -91,7 +91,7 @@ return {
       -- Configuration for the floating window in oil.open_float
       float = {
         -- Padding around the floating window
-        padding = 2,
+        padding = 0,
         max_width = 80,
         max_height = 20,
         border = "rounded",

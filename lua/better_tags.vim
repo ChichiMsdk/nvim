@@ -1,57 +1,57 @@
 function! s:Select_tag()
-  let s:word = expand("<cword>")
-  if s:word == ''
+  let l:word = expand("<cword>")
+  if l:word == ''
     echomsg "No word under cursor"
     return
   endif
-  echomsg s:word
+  echomsg l:word
 
-  let tags = taglist('^'.s:word.'$')
+  let l:stags = taglist('^'.l:word.'$')
 
-  if empty(tags)
-    echomsg "No tags found for: ".s:word
+  if empty(l:stags)
+    echomsg "No tags found for: ".l:word
     return
   endif
-  " try | silent exe 'tselect '.s:word | catch /.*/ | endtry
-  exe 'tselect '.s:word
+  " try | silent exe 'tselect '.l:word | catch /.*/ | endtry
+  exe 'tselect '.l:word
 endfunction
 
 function! s:Jump_to_tag()
-  let s:current_word = expand("<cword>")
+  let l:current_word = expand("<cword>")
   " echomsg "Word: ".current_word
-  if s:current_word == ''
+  if l:current_word == ''
     echomsg "No word under cursor"
     return
   endif
 
-  let tags = taglist('^'.s:current_word.'$')
+  let l:tags = taglist('^'.l:current_word.'$')
 
-  if empty(tags)
-    echomsg "No tags found for: ".s:current_word
+  if empty(l:tags)
+    echomsg "No tags found for: ".l:current_word
     return
   endif
 
-  let s:line_chosen = v:null
-  for s:line_chosen in tags
-    let s:selected_tags = s:line_chosen
+  let l:line_chosen = v:null
+  for l:line_chosen in l:tags
+    let l:selected_tags = l:line_chosen
     " Prioritize C function prototype tags
-    if s:line_chosen.kind == 'p'
+    if l:line_chosen.kind == 'p'
       break
     endif
   endfor
 
-  if !exists("s:selected_tags")
+  if !exists("l:selected_tags")
     " echomsg "selected_tags was null"
-    let s:selected_tags = tags[0]
+    let l:selected_tags = l:tags[0]
   else
-    if s:selected_tags is v:null
-      silent exe 'tag '.s:current_word
+    if l:selected_tags is v:null
+      silent exe 'tag '.l:current_word
     endif
   endif
 
-  exe 'tag ' .s:selected_tags.name
+  exe 'tag ' .l:selected_tags.name
 
-  let s:selected_tags = v:null
+  let l:selected_tags = v:null
 endfunction
 
 nnoremap <silent><c-]> :call <SID>Jump_to_tag()<cr>

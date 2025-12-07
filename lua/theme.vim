@@ -9,6 +9,7 @@ fun! C_colors()
   " set syntax=c
   syn match Global "\<g_[a-z0-9_]*\>"
   hi Global guifg=none
+  syn match Function "\<\w*\ze("
   syn keyword chiType u8 u16 u32 u64 i8 i16 i32 i64 f32 f64 _imax _umax S8 S8Array S8_v
   hi link chiType cType
   syn match cAttribute "\[\[\S*\]\]"
@@ -18,7 +19,7 @@ fun! C_colors()
   hi link winMacro Macro
   syn match D3D12Struct "\<D3D[0-9]\{0,2}\S*_[A-Za-z0-9_]*\>\**\s\+"
   syn match DXGIStruct "\<DXGI_[A-Za-z0-9_]*\>"
-  syn match IDType "\<\(ID3D\|IDXGI\|IWIC\|IDWrite\)[A-Za-z0-9]*\>"
+  syn match IDType "\<\(ID2D\|ID3D\|IDXGI\|IWIC\|ICoreWebView2\|IDWrite\)[A-Za-z0-9]*\>"
   hi link IDType chiType
   hi link D3D12Struct chiType
   hi link DXGIStruct chiType

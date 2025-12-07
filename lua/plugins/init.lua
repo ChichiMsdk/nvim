@@ -9,7 +9,7 @@ return {
   -- { "danymat/neogen", config = true, version = "*", enabled = false},
   -- {'lewis6991/gitsigns.nvim', enabled = false},
   -- {'tpope/vim-obsession'},
-
+  
   {'godlygeek/tabular'},
   {'tikhomirov/vim-glsl'},
   {'tpope/vim-dispatch'},
