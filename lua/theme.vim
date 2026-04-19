@@ -24,16 +24,16 @@ fun! C_colors()
   hi jaiWarn guifg=#ebd35a
   hi jaiFixme guifg=#ff4444
   hi jaiTodo guifg=#f49116
+  syn match winMacro "\<[A-Z][A-Za-z0-9_]*\>"
   syn match Global "\<g_[a-z0-9_]*\>"
   hi Global guifg=none
   syn match Function "\<\w*\ze("
   syn keyword cmType b8 u8 u16 u32 u64 i8 i16 i32 i64 f32 f64 _imax _umax
-  " syn match cmStruct "\<[A-Z][a-z0-9_]*\>"
   hi link cmStruct cmType
   hi link cmType cType
   syn match cAttribute "\[\[\S*\]\]"
   hi link cAttribute Keyword
-  syn match winMacro "\<[A-Z_][A-Z_0-9]*\>"
+  " syn match winMacro "\<[A-Z_][A-Z_0-9]*\>"
   hi link winType cmType
   hi link winMacro Macro
   syn match D3D12Struct "\<D3D[0-9]\{0,2}\S*_[A-Za-z0-9_]*\>\**\s\+"

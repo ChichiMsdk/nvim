@@ -144,6 +144,18 @@ if has ('win32')
     set path+=C:\include
     set path+=C:\devel\chihab
 
+    set path+=C:\esp\v6.0\esp-idf\components\freertos\FreeRTOS-Kernel\include
+    set path+=C:\esp\v6.0\esp-idf\components\esp_system\include
+    set path+=C:\esp\v6.0\esp-idf\components\spi_flash\include
+    set path+=C:\esp\v6.0\esp-idf\components\esp_hw_support\include
+    set path+=C:\esp\v6.0\esp-idf\components\esp_wifi\include\esp_private
+    set path+=C:\esp\v6.0\esp-idf\components\esp_wifi\include
+    set path+=C:\esp\v6.0\esp-idf\components\esp_http_server\include
+    set path+=C:\esp\v6.0\esp-idf\components\lwip\include\lwip
+    set path+=C:\esp\v6.0\esp-idf\components\lwip\port\include
+    set path+=C:\esp\v6.0\esp-idf\components\nvs_flash\include
+    set path+=C:\esp\v6.0\esp-idf\components\log\include
+
     let s:vulkan = 'C:/vulkan/include'
     let s:vc='C:/vc_env/msvc/'
     let s:msvc_root = s:vc . 'VC/Tools/MSVC/' . $MSVC_VERSION
