@@ -24,6 +24,7 @@ return {
     'nvim-telescope/telescope-fzf-native.nvim', 
     build = 'cmake -S. -Bbuild -DCMAKE_BUILD_TYPE=Release && cmake --build build --config Release'
   },
+  { dir = vim.fn.stdpath('config') .. '/site', name = 'site' },
   -- { 'nvim-telescope/telescope-fzf-native.nvim', build = 'make' },
 
   -- LSP related

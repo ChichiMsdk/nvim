@@ -2,7 +2,7 @@ vim.g.term_open = false
 vim.g.cmdFile = '.cmds'
 vim.g.makeFile = '.make'
 
-vim.cmd('source ~/Appdata/Local/nvim/lua/remap.vim')
+-- vim.cmd('source ~/Appdata/Local/nvim/lua/remap.vim')
 ---------------------------------- functions -----------------------------------
 local create_command = vim.api.nvim_create_user_command
 -- Redirect output of command to scratch buffer

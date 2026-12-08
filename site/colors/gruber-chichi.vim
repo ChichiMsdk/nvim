@@ -1,6 +1,6 @@
 set background=dark
 " source $VIMRUNTIME/colors/vim.lua " Nvim: revert to Vim default color scheme
-source C:/Users/chiha/AppData/Local/nvim-data/lazy/gruber-darker.nvim/lua/gruber-darker.lua
+" source C:/Users/chiha/AppData/Local/nvim-data/lazy/gruber-darker.nvim/lua/gruber-darker.lua
 let g:colors_name = 'gruber-chichi'
 
 let s:t_Co = &t_Co

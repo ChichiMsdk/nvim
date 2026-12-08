@@ -1,13 +1,15 @@
-function! Check_build_file()
-  let file_list = glob("*.bat", 0, 1)
-  if !empty(file_list)
-    let file = file_list[0]
-    if !empty(file)
-      compiler! msvc
-      let &makeprg=file
-    endif
-  endif
-endfunction
+if has('win32')
+	function! Check_build_file()
+		let file_list = glob("*.bat", 0, 1)
+		if !empty(file_list)
+			let file = file_list[0]
+			if !empty(file)
+				compiler! msvc
+				let &makeprg=file
+			endif
+		endif
+	endfunction
+endif
 
 fun! TrimWhitespace()
   let l:save = winsaveview()

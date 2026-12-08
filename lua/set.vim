@@ -1,11 +1,8 @@
-let runtimepath='~/desktop/appli/nvim-win64/share/nvim'
-
 let s:check_build_path = g:myvimrc . '/lua/functions.vim'
 let s:undodir_path = g:myvimrc . 'undofile'
 execute "source " . s:check_build_path
 execute "set undodir=" . s:undodir_path
 
-let g:default_command = "longsure raddbg"
 
 autocmd DirChanged * call Source_if_exists(".chichi_session.vim", ".")
 autocmd DirChanged *.c,*.cpp call Check_build_file()
@@ -113,7 +110,10 @@ let &guicursor	.='r-cr-o:hor10,'
 let &guicursor	.='a:blinkwait400-blinkoff500-blinkon500-Cursor/lCursor'
 
 " Os specific stuff
-if has ('win32')
+if has('win32')
+  let runtimepath='~/desktop/appli/nvim-win64/share/nvim'
+  let g:default_command = "longsure raddbg"
+
   set grepprg=rg\ --vimgrep\ -uu
   command! -nargs=+ -complete=file -bar Gr copen | silent grep! <args>
 
