@@ -32,14 +32,34 @@ function! FindJaiCompiler()
 	else
 		if has("win64") || has("win32") || has("win16")
 			return "jai.exe"
+		elseif executable("jai")
+			return "jai"
+		elseif has("mac")
+			return "jai-macos"
 		else
 			return "jai-linux"
 		endif
 	endif
 endfunction
 
+" -x64 forces Jai's own x86-64 backend: only use it on x86-64 machines,
+" otherwise (e.g. Apple Silicon) let the compiler pick its default backend.
+" Override with g:jai_flags.
+if !exists("s:jai_arch")
+	let s:jai_arch = has("nvim")
+		\ ? luaeval('(vim.uv or vim.loop).os_uname().machine')
+		\ : trim(system('uname -m'))
+endif
+
+function! FindJaiFlags()
+	if exists("g:jai_flags")
+		return g:jai_flags
+	endif
+	return s:jai_arch =~? '^\(x86_64\|amd64\|x64\)$' ? "-quiet -x64" : "-quiet"
+endfunction
+
 function! GetJaiMakeprg()
-    return FindJaiCompiler() . " -quiet -x64 " . FindJaiEntrypoint(expand('%'))
+    return FindJaiCompiler() . " " . FindJaiFlags() . " " . FindJaiEntrypoint(expand('%'))
 endfunction
 
 function! UpdateJaiMakeprg()
